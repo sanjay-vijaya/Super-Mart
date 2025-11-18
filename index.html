@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreshPoint Super Market</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">Neighborhood Super Market</p>
+        <h1>Fresh groceries</h1>
+        <p>
+          Browse market sections, build your cart with one tap, print bills, and
+          track sales & menu updates — all in a single responsive dashboard.
+        </p>
+        <div class="hero__actions">
+          <button class="btn primary" id="scrollMenu">Shop Now</button>
+          <button class="btn ghost" id="scrollReports">View Reports</button>
+        </div>
+      </div>
+      <div class="hero__card">
+        <h3>Today&apos;s Snapshot</h3>
+        <div class="stat">
+          <span>Open Orders</span>
+          <strong id="statOrders">0</strong>
+        </div>
+        <div class="stat">
+          <span>Monthly Sales</span>
+          <strong id="statSales">₹0</strong>
+        </div>
+        <div class="stat">
+          <span>Menu Items</span>
+          <strong id="statItems">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="layout">
+        <div class="catalog" id="menuSection">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Market Menu</p>
+              <h2>Tap any item to add it to the bill</h2>
+            </div>
+            <div class="filter-group">
+              <label for="categoryFilter">Filter</label>
+              <select id="categoryFilter"></select>
+            </div>
+          </div>
+          <div id="menuGrid" class="grid"></div>
+        </div>
+
+        <aside class="panel bill-panel">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Smart Billing</p>
+              <h3>Cart & Bill</h3>
+            </div>
+            <button class="btn ghost" id="clearCart">Clear Cart</button>
+          </div>
+
+          <div id="cartEmpty" class="empty-state">
+            <p>Your cart is empty. Tap an item to begin.</p>
+          </div>
+          <ul id="cartList" class="cart-list"></ul>
+
+          <div class="bill-summary">
+            <div>
+              <span>Subtotal</span>
+              <strong id="subtotal">₹0</strong>
+            </div>
+            <div>
+              <span>Tax (5%)</span>
+              <strong id="tax">₹0</strong>
+            </div>
+            <div>
+              <span>Grand Total</span>
+              <strong id="grandTotal">₹0</strong>
+            </div>
+          </div>
+
+          <div class="bill-actions">
+            <button class="btn secondary" id="printBill">Print Bill</button>
+            <button class="btn primary" id="completeSale">Complete Sale</button>
+          </div>
+
+          <div class="qr-box">
+            <h4>Pay Now</h4>
+            <img src="kvb-qr.jpg" alt="QR to pay" />
+            <p>Scan to pay with any UPI app</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="reports" id="reportsSection">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Monthly Sales</p>
+            <h2>Instant monthly snapshot</h2>
+          </div>
+          <button class="btn ghost" id="seedReport">Seed Sample Data</button>
+        </div>
+
+        <div class="report-grid">
+          <div class="card">
+            <canvas id="salesChart" height="220"></canvas>
+          </div>
+          <div class="card">
+            <h3>Sales Breakdown</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Sales (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="salesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="manage">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Manage Menu</p>
+            <h2>Create, update & remove items</h2>
+          </div>
+        </div>
+
+        <div class="manage-grid">
+          <form id="itemForm" class="card form-card">
+            <div class="field">
+              <label for="itemId">Item ID (optional)</label>
+              <input
+                type="text"
+                id="itemId"
+                placeholder="Auto for new item"
+                readonly
+              />
+            </div>
+            <div class="field">
+              <label for="itemName">Name</label>
+              <input type="text" id="itemName" required />
+            </div>
+            <div class="field">
+              <label for="itemCategory">Category</label>
+              <select id="itemCategory" required></select>
+            </div>
+            <div class="field">
+              <label for="itemPrice">Price (₹)</label>
+              <input type="number" id="itemPrice" min="1" required />
+            </div>
+            <div class="field">
+              <label for="itemImage">Image URL</label>
+              <input
+                type="url"
+                id="itemImage"
+                placeholder="https://..."
+              />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn primary" id="saveItem">
+                Save Item
+              </button>
+              <button type="button" class="btn ghost" id="resetForm">
+                Reset
+              </button>
+            </div>
+          </form>
+
+          <div class="card table-card">
+            <div class="table-actions">
+              <input
+                type="search"
+                id="menuSearch"
+                placeholder="Search menu"
+              />
+            </div>
+            <table class="manage-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="manageTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="confirmDelete">
+      <form method="dialog">
+        <h3>Delete menu item?</h3>
+        <p id="deleteText"></p>
+        <menu>
+          <button value="cancel" class="btn ghost">Cancel</button>
+          <button value="confirm" class="btn danger">Delete</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="toast" class="toast"></dialog>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
